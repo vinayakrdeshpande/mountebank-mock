@@ -1,0 +1,93 @@
+[
+  {
+    "description": "Search Users",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/userinfo/search"
+        },
+        "exists": {
+          "query": {
+            "q": true
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "results": [
+              {
+                "userId": "123",
+                "fullName": "John Doe",
+                "email": "john.doe@example.com",
+                "department": "Engineering",
+                "title": "Senior Software Engineer"
+              },
+              {
+                "userId": "124",
+                "fullName": "Jane Smith",
+                "email": "jane.smith@example.com",
+                "department": "Product",
+                "title": "Product Manager"
+              }
+            ],
+            "pagination": {
+              "total": 2,
+              "page": 1,
+              "perPage": 10
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Filter Users by Department",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/userinfo/search"
+        },
+        "exists": {
+          "query": {
+            "department": true
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "results": [
+              {
+                "userId": "123",
+                "fullName": "John Doe",
+                "email": "john.doe@example.com",
+                "department": "${query.department}",
+                "title": "Senior Software Engineer"
+              }
+            ],
+            "pagination": {
+              "total": 1,
+              "page": 1,
+              "perPage": 10
+            }
+          }
+        }
+      }
+    ]
+  }
+]

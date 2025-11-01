@@ -1,0 +1,197 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 3007,
+      "protocol": "http",
+      "name": "OneAPI Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/v1/customers"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "customers": [
+                    {
+                      "customerId": "CUST001",
+                      "name": "Acme Corp",
+                      "type": "enterprise",
+                      "status": "active",
+                      "services": ["cloud", "security", "support"],
+                      "subscriptionTier": "premium"
+                    }
+                  ],
+                  "metadata": {
+                    "total": 1,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/v1/orders"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 201,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "orderId": "ORD123",
+                  "customerId": "CUST001",
+                  "items": [
+                    {
+                      "productId": "PROD-456",
+                      "quantity": 1,
+                      "price": 999.99
+                    }
+                  ],
+                  "status": "created",
+                  "createdAt": "2025-11-01T10:00:00Z",
+                  "total": 999.99
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/v1/products"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "products": [
+                    {
+                      "productId": "PROD-456",
+                      "name": "Enterprise Security Suite",
+                      "category": "security",
+                      "price": 999.99,
+                      "features": [
+                        "Advanced Threat Protection",
+                        "24/7 Support",
+                        "Cloud Integration"
+                      ]
+                    }
+                  ],
+                  "metadata": {
+                    "total": 1,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/v1/notifications"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "notificationId": "NOTIF-789",
+                  "type": "order_confirmation",
+                  "recipient": {
+                    "customerId": "CUST001",
+                    "email": "contact@acme.com"
+                  },
+                  "content": {
+                    "orderId": "ORD123",
+                    "status": "processed"
+                  },
+                  "sentAt": "2025-11-01T10:01:00Z",
+                  "status": "delivered"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/v1/metrics"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "timeRange": "last_24h",
+                  "metrics": {
+                    "orders": {
+                      "total": 150,
+                      "completed": 145,
+                      "pending": 5
+                    },
+                    "revenue": {
+                      "total": 15789.99,
+                      "currency": "USD"
+                    },
+                    "apiCalls": {
+                      "total": 5000,
+                      "successful": 4990,
+                      "failed": 10
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "description": "Create new RSA key pair",
+    "predicates": [
+      {
+        "equals": {
+          "method": "POST",
+          "path": "/api/pki/keys/rsa/create"
+        },
+        "matches": {
+          "body": {
+            "keySize": "\\d+",
+            "keyName": ".+"
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${RANDOM_STRING}",
+            "keyName": "${REQUEST_BODY.keyName}",
+            "keyType": "RSA",
+            "keySize": "${REQUEST_BODY.keySize}",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\n-----END PUBLIC KEY-----",
+            "createdAt": "${NOW}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Create new EC key pair",
+    "predicates": [
+      {
+        "equals": {
+          "method": "POST",
+          "path": "/api/pki/keys/ec/create"
+        },
+        "matches": {
+          "body": {
+            "curve": "(P-256|P-384|P-521)",
+            "keyName": ".+"
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${RANDOM_STRING}",
+            "keyName": "${REQUEST_BODY.keyName}",
+            "keyType": "EC",
+            "curve": "${REQUEST_BODY.curve}",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...\n-----END PUBLIC KEY-----",
+            "createdAt": "${NOW}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Create key error - invalid parameters",
+    "predicates": [
+      {
+        "equals": {
+          "method": "POST",
+          "pathPattern": "/api/pki/keys/(rsa|ec)/create"
+        },
+        "not": {
+          "matches": {
+            "body": {
+              "keyName": ".+"
+            }
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 400,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "error": "Invalid parameters",
+            "message": "Missing or invalid required parameters"
+          }
+        }
+      }
+    ]
+  }
+]

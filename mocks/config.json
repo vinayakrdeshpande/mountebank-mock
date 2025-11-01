@@ -1,0 +1,62 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 4000,
+      "protocol": "http",
+      "name": "Example HTTP API",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/users"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "users": [
+                    { "id": 1, "name": "John" },
+                    { "id": 2, "name": "Jane" }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "port": 3001,
+      "protocol": "smtp",
+      "name": "Example SMTP Server",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "contains": {
+                "to": "test@example.com"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 250
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

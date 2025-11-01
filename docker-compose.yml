@@ -1,0 +1,11 @@
+version: '3'
+services:
+  mock-server:
+    build: .
+    ports:
+      - "2525:2525"
+    volumes:
+      - ./projects:/app/projects
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped

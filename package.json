@@ -1,0 +1,43 @@
+{
+  "name": "simple-mountebank-mock",
+  "version": "1.0.0",
+  "description": "Simple Mountebank mock server with HTTP and SMTP support",
+  "main": "mock-server.js",
+  "scripts": {
+    "start": "mb --configfile ./mocks/config.json",
+    "start:watch": "mb --configfile ./mocks/config.json --watch",
+    "start:dynamic": "powershell -ExecutionPolicy ByPass -File ./scripts/start.ps1",
+    "stop:dynamic": "powershell -ExecutionPolicy ByPass -File ./scripts/stop.ps1",
+  "clean-port": "powershell -ExecutionPolicy ByPass -File ./scripts/clean-port.ps1 -Port 2525",
+    "convert:projects": "node ./scripts/convert-configs.js",
+    "setup:win": "powershell -ExecutionPolicy ByPass -File ./scripts/setup.ps1",
+    "setup:unix": "bash ./scripts/setup.sh",
+    "setup": "bash ./scripts/setup.sh || powershell -ExecutionPolicy ByPass -File ./scripts/setup.ps1",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "format": "prettier --write \"projects/**/*.json\" \"*.json\"",
+    "format:check": "prettier --check \"projects/**/*.json\" \"*.json\"",
+    "validate:json": "ajv validate -s ./schemas/endpoint.schema.json -d 'projects/**/!(*.generated).json' --errors=text || true"
+  },
+  "dependencies": {
+    "mountebank": "2.8.2"
+  },
+  "devDependencies": {
+    "prettier": "^2.8.8",
+    "ajv-cli": "^5.0.0"
+  },
+  "overrides": {
+    "ejs": "3.1.10",
+    "jsonpath-plus": "10.3.0",
+    "cookie": "0.7.0",
+    "path-to-regexp": "0.1.12",
+    "qs": "6.2.4",
+    "debug": "2.6.9",
+    "fresh": "0.5.2",
+    "mime": "1.4.1",
+    "negotiator": "0.6.1",
+    "send": "0.19.0",
+    "serve-static": "1.16.1"
+  }
+}

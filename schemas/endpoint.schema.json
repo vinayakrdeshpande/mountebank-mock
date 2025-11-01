@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mountebank endpoint file",
+  "type": ["object", "array"],
+  "oneOf": [
+    { "type": "array", "items": { "$ref": "#/definitions/stub" } },
+    { "$ref": "#/definitions/projectConfig" }
+  ],
+  "definitions": {
+    "stub": {
+      "type": "object",
+      "properties": {
+        "description": { "type": "string" },
+        "predicates": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/predicate" }
+        },
+        "responses": { "type": "array" }
+      },
+      "required": ["predicates", "responses"]
+    },
+    "predicate": {
+      "type": "object",
+      "properties": {
+        "equals": { "type": "object" },
+        "matches": { "type": "object" },
+        "contains": { "type": "object" }
+      }
+    },
+    "imposter": {
+      "type": "object",
+      "properties": {
+        "port": { "type": "integer" },
+        "protocol": { "type": "string" },
+        "stubs": { "type": "array", "items": { "$ref": "#/definitions/stub" } }
+      },
+      "required": ["port", "protocol", "stubs"]
+    },
+    "projectConfig": {
+      "type": "object",
+      "properties": {
+        "port": { "type": "integer" },
+        "protocol": { "type": "string" },
+        "imposters": { "type": "array", "items": { "$ref": "#/definitions/imposter" } }
+      }
+    }
+  }
+}

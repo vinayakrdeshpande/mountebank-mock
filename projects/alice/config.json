@@ -1,0 +1,146 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 3006,
+      "protocol": "http",
+      "name": "Alice Access Control Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/alice/access/check"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "resourceId": "DOC-123",
+                  "userId": "user123",
+                  "allowed": true,
+                  "permissions": ["READ", "WRITE"],
+                  "expiresAt": "2025-12-01T23:59:59Z",
+                  "conditions": {
+                    "ipRestriction": ["10.0.0.0/24"],
+                    "timeWindow": "8:00-17:00",
+                    "deviceType": ["desktop", "mobile"]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/alice/access/grant"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 201,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "accessId": "ACC-789",
+                  "resourceId": "DOC-123",
+                  "grantedTo": "user456",
+                  "grantedBy": "admin123",
+                  "permissions": ["READ"],
+                  "validFrom": "2025-11-01T00:00:00Z",
+                  "validUntil": "2025-12-31T23:59:59Z",
+                  "status": "active"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/alice/access/list"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "resources": [
+                    {
+                      "resourceId": "DOC-123",
+                      "type": "document",
+                      "accessEntries": [
+                        {
+                          "userId": "user123",
+                          "permissions": ["READ", "WRITE"],
+                          "grantedAt": "2025-10-15T10:00:00Z"
+                        },
+                        {
+                          "groupId": "engineering",
+                          "permissions": ["READ"],
+                          "grantedAt": "2025-10-16T14:30:00Z"
+                        }
+                      ]
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "perPage": 10,
+                    "total": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "DELETE",
+                "path": "/api/alice/access/revoke"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "accessId": "ACC-789",
+                  "revokedAt": "2025-11-01T15:30:00Z",
+                  "revokedBy": "admin123",
+                  "reason": "Project completion"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

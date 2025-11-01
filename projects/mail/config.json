@@ -1,0 +1,50 @@
+{
+  "port": 2525,
+  "protocol": "smtp",
+  "imposters": [
+    {
+      "port": 3001,
+      "protocol": "smtp",
+      "name": "Email Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "contains": {
+                "to": "notification@service.com"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 250,
+                "body": "Message accepted"
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "contains": {
+                "subject": "URGENT"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 250,
+                "body": "Priority message accepted",
+                "_behaviors": {
+                  "wait": 100
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

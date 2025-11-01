@@ -1,0 +1,222 @@
+[
+  {
+    "description": "Get key by ID - RSA Key",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET"
+        },
+        "matches": {
+          "path": "/api/pki/keys/rsa-.*"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${path:4}",
+            "keyName": "test-key-${path:4}",
+            "keyType": "RSA",
+            "keySize": "2048",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\n-----END PUBLIC KEY-----",
+            "createdAt": "2025-11-01T10:00:00Z",
+            "lastUsed": "2025-11-01T10:30:00Z",
+            "status": "active",
+            "usageCount": 42
+          }
+        }
+      },
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${path:4}",
+            "keyName": "test-key-${path:4}",
+            "keyType": "RSA",
+            "keySize": "4096",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\n-----END PUBLIC KEY-----",
+            "createdAt": "2025-11-01T09:00:00Z",
+            "lastUsed": "2025-11-01T10:45:00Z",
+            "status": "active",
+            "usageCount": 17
+          }
+        },
+        "_behaviors": {
+          "wait": 100
+        }
+      }
+    ]
+  },
+  {
+    "description": "Get key by ID - EC Key",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET"
+        },
+        "matches": {
+          "path": "/api/pki/keys/ec-.*"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${path:4}",
+            "keyName": "test-key-${path:4}",
+            "keyType": "EC",
+            "curve": "P-256",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...\n-----END PUBLIC KEY-----",
+            "createdAt": "2025-11-01T10:00:00Z",
+            "lastUsed": "2025-11-01T10:30:00Z",
+            "status": "active",
+            "usageCount": 23
+          }
+        }
+      },
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${path:4}",
+            "keyName": "test-key-${path:4}",
+            "keyType": "EC",
+            "curve": "P-384",
+            "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...\n-----END PUBLIC KEY-----",
+            "createdAt": "2025-11-01T09:30:00Z",
+            "lastUsed": "2025-11-01T11:00:00Z",
+            "status": "active",
+            "usageCount": 8
+          }
+        },
+        "_behaviors": {
+          "wait": 150
+        }
+      }
+    ]
+  },
+  {
+    "description": "List all keys",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/pki/keys"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keys": [
+              {
+                "keyId": "key-001",
+                "keyName": "rsa-signing-key",
+                "keyType": "RSA",
+                "keySize": "2048",
+                "createdAt": "2025-11-01T09:00:00Z",
+                "status": "active"
+              },
+              {
+                "keyId": "key-002",
+                "keyName": "ec-signing-key",
+                "keyType": "EC",
+                "curve": "P-256",
+                "createdAt": "2025-11-01T09:30:00Z",
+                "status": "active"
+              }
+            ],
+            "pagination": {
+              "total": 2,
+              "page": 1,
+              "perPage": 10
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Get key metadata",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "pathPattern": "/api/pki/keys/[a-zA-Z0-9-]+/metadata"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "keyId": "${path:4}",
+            "usageStats": {
+              "totalSignatures": 150,
+              "lastUsed": "2025-11-01T10:30:00Z",
+              "createdAt": "2025-11-01T09:00:00Z",
+              "expiresAt": "2026-11-01T09:00:00Z"
+            },
+            "permissions": {
+              "canSign": true,
+              "canVerify": true,
+              "canEncrypt": false,
+              "canDecrypt": false
+            },
+            "tags": ["production", "signing"]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Key not found error",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/pki/keys/not-exist"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 404,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "error": "Key not found",
+            "message": "The specified key does not exist"
+          }
+        }
+      }
+    ]
+  }
+]

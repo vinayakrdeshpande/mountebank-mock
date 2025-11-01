@@ -1,0 +1,69 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 3003,
+      "protocol": "http",
+      "name": "Key Export Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/keys/export"
+              },
+              "contains": {
+                "headers": {
+                  "Authorization": "Bearer"
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "keyId": "KEY789",
+                  "exportStatus": "success",
+                  "format": "PEM",
+                  "encryptedKey": "base64-encrypted-content"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/keys/status"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "totalKeys": 10,
+                  "exportedKeys": 5,
+                  "pendingExports": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

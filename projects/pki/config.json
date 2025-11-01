@@ -1,0 +1,64 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 3002,
+      "protocol": "http",
+      "name": "PKI Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/pki/certificate/generate"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "certificateId": "CERT123",
+                  "status": "generated",
+                  "validFrom": "2025-11-01T00:00:00Z",
+                  "validTo": "2026-11-01T00:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/pki/certificate/verify"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "isValid": true,
+                  "chainValid": true,
+                  "notExpired": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

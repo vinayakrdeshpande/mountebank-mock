@@ -1,0 +1,869 @@
+{
+  "port": 2525,
+  "protocol": "http",
+  "imposters": [
+    {
+      "port": 4000,
+      "protocol": "http",
+      "name": "Dynamic API Service",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/alice/access/check"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "resourceId": "DOC-123",
+                  "userId": "user123",
+                  "allowed": true,
+                  "permissions": [
+                    "READ",
+                    "WRITE"
+                  ],
+                  "expiresAt": "2025-12-01T23:59:59Z",
+                  "conditions": {
+                    "ipRestriction": [
+                      "10.0.0.0/24"
+                    ],
+                    "timeWindow": "8:00-17:00",
+                    "deviceType": [
+                      "desktop",
+                      "mobile"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/alice/access/grant"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 201,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "accessId": "ACC-789",
+                  "resourceId": "DOC-123",
+                  "grantedTo": "user456",
+                  "grantedBy": "admin123",
+                  "permissions": [
+                    "READ"
+                  ],
+                  "validFrom": "2025-11-01T00:00:00Z",
+                  "validUntil": "2025-12-31T23:59:59Z",
+                  "status": "active"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/alice/access/list"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "resources": [
+                    {
+                      "resourceId": "DOC-123",
+                      "type": "document",
+                      "accessEntries": [
+                        {
+                          "userId": "user123",
+                          "permissions": [
+                            "READ",
+                            "WRITE"
+                          ],
+                          "grantedAt": "2025-10-15T10:00:00Z"
+                        },
+                        {
+                          "groupId": "engineering",
+                          "permissions": [
+                            "READ"
+                          ],
+                          "grantedAt": "2025-10-16T14:30:00Z"
+                        }
+                      ]
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "perPage": 10,
+                    "total": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "DELETE",
+                "path": "/api/alice/access/revoke"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "accessId": "ACC-789",
+                  "revokedAt": "2025-11-01T15:30:00Z",
+                  "revokedBy": "admin123",
+                  "reason": "Project completion"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/key-export/v1/api/keys/export"
+              },
+              "contains": {
+                "headers": {
+                  "Authorization": "Bearer"
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "keyId": "KEY789",
+                  "exportStatus": "success",
+                  "format": "PEM",
+                  "encryptedKey": "base64-encrypted-content"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/key-export/v1/api/keys/status"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "totalKeys": 10,
+                  "exportedKeys": 5,
+                  "pendingExports": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "contains": {
+                "to": "notification@service.com"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 250,
+                "body": "Message accepted"
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "contains": {
+                "subject": "URGENT"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 250,
+                "body": "Priority message accepted",
+                "_behaviors": {
+                  "wait": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/oneapi/v1/api/v1/customers"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "customers": [
+                    {
+                      "customerId": "CUST001",
+                      "name": "Acme Corp",
+                      "type": "enterprise",
+                      "status": "active",
+                      "services": [
+                        "cloud",
+                        "security",
+                        "support"
+                      ],
+                      "subscriptionTier": "premium"
+                    }
+                  ],
+                  "metadata": {
+                    "total": 1,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/oneapi/v1/api/v1/orders"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 201,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "orderId": "ORD123",
+                  "customerId": "CUST001",
+                  "items": [
+                    {
+                      "productId": "PROD-456",
+                      "quantity": 1,
+                      "price": 999.99
+                    }
+                  ],
+                  "status": "created",
+                  "createdAt": "2025-11-01T10:00:00Z",
+                  "total": 999.99
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/oneapi/v1/api/v1/products"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "products": [
+                    {
+                      "productId": "PROD-456",
+                      "name": "Enterprise Security Suite",
+                      "category": "security",
+                      "price": 999.99,
+                      "features": [
+                        "Advanced Threat Protection",
+                        "24/7 Support",
+                        "Cloud Integration"
+                      ]
+                    }
+                  ],
+                  "metadata": {
+                    "total": 1,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/oneapi/v1/api/v1/notifications"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "notificationId": "NOTIF-789",
+                  "type": "order_confirmation",
+                  "recipient": {
+                    "customerId": "CUST001",
+                    "email": "contact@acme.com"
+                  },
+                  "content": {
+                    "orderId": "ORD123",
+                    "status": "processed"
+                  },
+                  "sentAt": "2025-11-01T10:01:00Z",
+                  "status": "delivered"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/oneapi/v1/api/v1/metrics"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "timeRange": "last_24h",
+                  "metrics": {
+                    "orders": {
+                      "total": 150,
+                      "completed": 145,
+                      "pending": 5
+                    },
+                    "revenue": {
+                      "total": 15789.99,
+                      "currency": "USD"
+                    },
+                    "apiCalls": {
+                      "total": 5000,
+                      "successful": 4990,
+                      "failed": 10
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/pki/certificate/generate"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "certificateId": "CERT123",
+                  "status": "generated",
+                  "validFrom": "2025-11-01T00:00:00Z",
+                  "validTo": "2026-11-01T00:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/pki/certificate/verify"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "isValid": true,
+                  "chainValid": true,
+                  "notExpired": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/sso/oauth2/token"
+              },
+              "contains": {
+                "body": {
+                  "grant_type": "authorization_code",
+                  "client_id": "test-client"
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                  "token_type": "Bearer",
+                  "expires_in": 3600,
+                  "refresh_token": "refresh-token-123",
+                  "scope": "openid profile email"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/sso/saml/assertion"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/xml"
+                },
+                "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\" ID=\"response-123\" Version=\"2.0\"><saml:Assertion xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\"><saml:AttributeStatement><saml:Attribute Name=\"email\"><saml:AttributeValue>user@example.com</saml:AttributeValue></saml:Attribute></saml:AttributeStatement></saml:Assertion></samlp:Response>"
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/sso/userinfo"
+              },
+              "contains": {
+                "headers": {
+                  "Authorization": "Bearer"
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "sub": "user123",
+                  "name": "John Doe",
+                  "email": "john.doe@example.com",
+                  "email_verified": true,
+                  "groups": [
+                    "admin",
+                    "users"
+                  ],
+                  "roles": [
+                    "ROLE_USER",
+                    "ROLE_ADMIN"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/api/sso/logout"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "message": "Successfully logged out",
+                  "session_terminated": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/sso/metadata"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/xml"
+                },
+                "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><md:EntityDescriptor xmlns:md=\"urn:oasis:names:tc:SAML:2.0:metadata\" entityID=\"http://localhost:3004/api/sso\"><md:IDPSSODescriptor protocolSupportEnumeration=\"urn:oasis:names:tc:SAML:2.0:protocol\"><md:SingleSignOnService Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\" Location=\"http://localhost:3004/api/sso/login\"/></md:IDPSSODescriptor></md:EntityDescriptor>"
+              }
+            }
+          ]
+        },
+        {
+          "description": "Get User Preferences",
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "pathPattern": "/api/userinfo/preferences/[0-9]+"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "userId": "${path:4}",
+                  "preferences": {
+                    "theme": "dark",
+                    "language": "en-US",
+                    "timezone": "America/New_York",
+                    "notifications": {
+                      "email": true,
+                      "sms": false,
+                      "inApp": true
+                    },
+                    "dashboard": {
+                      "layout": "grid",
+                      "widgets": [
+                        "calendar",
+                        "tasks",
+                        "messages"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Update User Preferences",
+          "predicates": [
+            {
+              "equals": {
+                "method": "PUT",
+                "pathPattern": "/api/userinfo/preferences/[0-9]+"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "userId": "${path:4}",
+                  "preferences": "${REQUEST_BODY.preferences}",
+                  "updatedAt": "${NOW}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Get User Profile",
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "pathPattern": "/api/userinfo/profiles/[0-9]+"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "userId": "${path:4}",
+                  "profile": {
+                    "fullName": "John Doe",
+                    "email": "john.doe@example.com",
+                    "phone": "+1-555-123-4567",
+                    "title": "Senior Software Engineer",
+                    "department": "Engineering",
+                    "location": "New York",
+                    "joinDate": "2020-01-15",
+                    "status": "active",
+                    "skills": [
+                      "Java",
+                      "Python",
+                      "Cloud"
+                    ],
+                    "certifications": [
+                      "AWS",
+                      "Azure"
+                    ],
+                    "managerId": "mgr-123",
+                    "teamId": "team-456"
+                  }
+                }
+              }
+            },
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "userId": "${path:4}",
+                  "profile": {
+                    "fullName": "Jane Smith",
+                    "email": "jane.smith@example.com",
+                    "phone": "+1-555-987-6543",
+                    "title": "Product Manager",
+                    "department": "Product",
+                    "location": "San Francisco",
+                    "joinDate": "2019-06-20",
+                    "status": "active",
+                    "skills": [
+                      "Product Strategy",
+                      "Agile"
+                    ],
+                    "certifications": [
+                      "PMP",
+                      "CSM"
+                    ],
+                    "managerId": "mgr-789",
+                    "teamId": "team-012"
+                  }
+                }
+              },
+              "_behaviors": {
+                "wait": 150
+              }
+            }
+          ]
+        },
+        {
+          "description": "Search Users",
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/userinfo/search"
+              },
+              "exists": {
+                "query": {
+                  "q": true
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "results": [
+                    {
+                      "userId": "123",
+                      "fullName": "John Doe",
+                      "email": "john.doe@example.com",
+                      "department": "Engineering",
+                      "title": "Senior Software Engineer"
+                    },
+                    {
+                      "userId": "124",
+                      "fullName": "Jane Smith",
+                      "email": "jane.smith@example.com",
+                      "department": "Product",
+                      "title": "Product Manager"
+                    }
+                  ],
+                  "pagination": {
+                    "total": 2,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Filter Users by Department",
+          "predicates": [
+            {
+              "equals": {
+                "method": "GET",
+                "path": "/api/userinfo/search"
+              },
+              "exists": {
+                "query": {
+                  "department": true
+                }
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "results": [
+                    {
+                      "userId": "123",
+                      "fullName": "John Doe",
+                      "email": "john.doe@example.com",
+                      "department": "${query.department}",
+                      "title": "Senior Software Engineer"
+                    }
+                  ],
+                  "pagination": {
+                    "total": 1,
+                    "page": 1,
+                    "perPage": 10
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

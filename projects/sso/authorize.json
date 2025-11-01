@@ -1,0 +1,79 @@
+[
+  {
+    "description": "Authorize Endpoint",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/sso/oauth2/authorize"
+        },
+        "exists": {
+          "query": {
+            "response_type": true,
+            "client_id": true,
+            "redirect_uri": true,
+            "scope": true
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 302,
+          "headers": {
+            "Location": "${query.redirect_uri}?code=SplxlOBeZQQYbYS6WxSbIA&state=${query.state}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "OIDC Configuration Endpoint",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "path": "/api/sso/.well-known/openid-configuration"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "issuer": "http://localhost:3004",
+            "authorization_endpoint": "http://localhost:3004/api/sso/oauth2/authorize",
+            "token_endpoint": "http://localhost:3004/api/sso/oauth2/token",
+            "userinfo_endpoint": "http://localhost:3004/api/sso/userinfo",
+            "jwks_uri": "http://localhost:3004/api/sso/.well-known/jwks.json",
+            "response_types_supported": [
+              "code",
+              "token",
+              "id_token",
+              "code token",
+              "code id_token"
+            ],
+            "subject_types_supported": ["public"],
+            "id_token_signing_alg_values_supported": ["RS256"],
+            "scopes_supported": ["openid", "profile", "email", "address", "phone"],
+            "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post"],
+            "claims_supported": [
+              "sub",
+              "name",
+              "given_name",
+              "family_name",
+              "preferred_username",
+              "email",
+              "email_verified"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "description": "Get User Preferences",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "pathPattern": "/api/userinfo/preferences/[0-9]+"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "userId": "${path:4}",
+            "preferences": {
+              "theme": "dark",
+              "language": "en-US",
+              "timezone": "America/New_York",
+              "notifications": {
+                "email": true,
+                "sms": false,
+                "inApp": true
+              },
+              "dashboard": {
+                "layout": "grid",
+                "widgets": ["calendar", "tasks", "messages"]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "description": "Update User Preferences",
+    "predicates": [
+      {
+        "equals": {
+          "method": "PUT",
+          "pathPattern": "/api/userinfo/preferences/[0-9]+"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "userId": "${path:4}",
+            "preferences": "${REQUEST_BODY.preferences}",
+            "updatedAt": "${NOW}"
+          }
+        }
+      }
+    ]
+  }
+]

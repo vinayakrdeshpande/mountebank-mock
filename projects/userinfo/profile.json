@@ -1,0 +1,68 @@
+[
+  {
+    "description": "Get User Profile",
+    "predicates": [
+      {
+        "equals": {
+          "method": "GET",
+          "pathPattern": "/api/userinfo/profiles/[0-9]+"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "userId": "${path:4}",
+            "profile": {
+              "fullName": "John Doe",
+              "email": "john.doe@example.com",
+              "phone": "+1-555-123-4567",
+              "title": "Senior Software Engineer",
+              "department": "Engineering",
+              "location": "New York",
+              "joinDate": "2020-01-15",
+              "status": "active",
+              "skills": ["Java", "Python", "Cloud"],
+              "certifications": ["AWS", "Azure"],
+              "managerId": "mgr-123",
+              "teamId": "team-456"
+            }
+          }
+        }
+      },
+      {
+        "is": {
+          "statusCode": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "userId": "${path:4}",
+            "profile": {
+              "fullName": "Jane Smith",
+              "email": "jane.smith@example.com",
+              "phone": "+1-555-987-6543",
+              "title": "Product Manager",
+              "department": "Product",
+              "location": "San Francisco",
+              "joinDate": "2019-06-20",
+              "status": "active",
+              "skills": ["Product Strategy", "Agile"],
+              "certifications": ["PMP", "CSM"],
+              "managerId": "mgr-789",
+              "teamId": "team-012"
+            }
+          }
+        },
+        "_behaviors": {
+          "wait": 150
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "pki-mock",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "mb --configfile ./config.json",
+    "start:watch": "mb --configfile ./config.json --watch"
+  },
+  "dependencies": {
+    "mountebank": "^2.8.2"
+  }
+}
